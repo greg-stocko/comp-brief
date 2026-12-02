@@ -44,6 +44,42 @@ a:hover{color:var(--accent-hover);text-decoration:underline}
 .crumb .msym{font-size:16px;color:var(--text-tertiary)}
 .crumb span:last-child{color:var(--text-primary)}
 .shell{max-width:1250px;margin:0 auto}
+/* Public site header (Visitor = Public) */
+.pubhdr{display:none}
+/* Public breadcrumb (live site, 2 Dec 2026): full-width band, rgba(216,222,235,.4) fill, 1px rgba(0,0,0,.1) bottom rule, 8px padding;
+   13px/19.5px links in brand blue, current page in text-primary; chevrons are 6.5px rotated squares in slate #39455d */
+.pubcrumb{display:block;margin-left:96px;background:rgba(216,222,235,.4);border-bottom:1px solid rgba(0,0,0,.1);padding:8px} /* same style logged in (Greg, 2 Dec 2026); logged in it starts at the rail's edge and at Browse */
+body:not(.pub) .pubcrumb{padding:8px 48px 8px 47px} /* logged in: text lines up with the content edge, like .app */
+@media (max-width:1199px){body:not(.pub) .pubcrumb{padding:8px 16px}}
+body.pub .pubcrumb{margin-left:0}
+.crumb{display:none!important}
+.app{padding-top:12px!important}
+.pubcrumb-in{max-width:1250px;margin:0 auto;display:flex;flex-wrap:wrap;font-size:13px;line-height:19.5px}
+.pubcrumb-in a,.pubcrumb-in span{position:relative;color:var(--accent);text-decoration:none}
+.pubcrumb-in span{color:var(--text-primary)}
+.pubcrumb-in a:hover{text-decoration:underline}
+.pubcrumb-in > :not(.first){margin-left:8px;padding-left:14.5px}
+.pubcrumb-in > :not(.first)::before{content:"";position:absolute;left:-1.7px;top:6.5px;width:6.5px;height:6.5px;box-sizing:border-box;border-top:1px solid #39455d;border-right:1px solid #39455d;transform:rotate(45deg)}
+body.pub .rail,body.pub .top{display:none!important}
+body.pub .pubhdr{display:block;position:fixed;top:40px;left:0;right:0;z-index:60;height:48px;background:#fff;box-shadow:0 5px 10px rgba(0,0,0,.1)}
+body.pub{padding-top:88px}
+body.pub .app{margin-left:0}
+.pubhdr-in{max-width:1250px;margin:0 auto;height:48px;display:flex;align-items:center;gap:12px;padding:0 12px;box-sizing:border-box}
+.pubhdr .logo{text-decoration:none;margin-right:12px}
+.pubnav{display:flex;align-items:stretch;height:48px;flex:1}
+.pubnav a,.pubnav button{display:flex;align-items:center;gap:2px;padding:0 12px;font:inherit;font-size:15px;color:var(--text-primary);text-decoration:none;background:none;border:0;cursor:pointer}
+.pubnav a:hover,.pubnav button:hover{color:var(--accent);text-decoration:none}
+.pubnav .msym{font-size:20px}
+.pubsearch{position:relative;display:flex;align-items:center}
+.pubsearch .msym{position:absolute;left:8px;font-size:22px;color:var(--text-secondary);pointer-events:none}
+.pubsearch input{width:200px;height:32px;box-sizing:border-box;border:1px solid rgba(0,0,0,.25);border-radius:32px;background:rgba(239,242,249,.6);padding:0 12px 0 36px;font:inherit;font-size:13px}
+.pubhdr .btn{height:32px;font-size:13px;text-decoration:none}
+.pubhdr .btn.pubgo{background:var(--green);border-color:var(--green);color:#fff}
+.pubgo:hover{filter:brightness(.95);text-decoration:none}
+.pubin{color:var(--accent)}
+@media (max-width:1199px){.pubhdr .logo > span:not(.msym){display:none}.pubhdr .logo{margin-right:0}} /* compact logo mark, as on the live site */
+@media (max-width:991px){.pubnav{display:none}.pubsearch{margin-left:auto}}
+@media (max-width:768px){.pubcrumb{display:none!important}body.pub{padding-top:0}body.pub .pubhdr{position:sticky;top:0}.pubsearch{display:none}.pubhdr .logo{margin-right:auto}}
 .card{background:var(--card);border-radius:8px;box-shadow:var(--shadow)}
 
 /* ---------- header card (StockReport) ---------- */
@@ -53,7 +89,7 @@ a:hover{color:var(--accent-hover);text-decoration:underline}
 .hd h1.co{margin:0;font-size:24px;line-height:1.3;font-weight:700}
 .hd h1.co .tic{color:var(--text-secondary);font-weight:400}
 /* Public version: the H1 carries the page's keywords (StockReport tab: "share price"; other tabs: the tab name), lighter so the header barely changes */
-.hd h1.co .h1-sfx{color:var(--text-secondary);font-weight:400;font-size:17px;margin-left:4px} /* style guide text-secondary (#000 60%); 17px from the type scale (Greg, 1 Dec 2026). Not text-tertiary: that's for placeholder/disabled only and fails contrast */
+.hd h1.co .h1-sfx{color:var(--text-primary);opacity:.7;font-weight:700;font-size:13px;margin-left:2px} /* matches the public site's existing "Share Price" suffix (2 Dec 2026) */ /* style guide text-secondary (#000 60%); 17px from the type scale (Greg, 1 Dec 2026). Not text-tertiary: that's for placeholder/disabled only and fails contrast */
 .price{font-size:20px;font-weight:700;display:flex;gap:10px;align-items:baseline}
 .price .chg{font-weight:400}
 .price .pct{margin-left:8px} /* clear gap between the change and the % (Greg, 1 Dec 2026), as on prod */
@@ -879,6 +915,15 @@ body.sheet-open{overflow:hidden}
 </nav>
 
 <div class="protobar" role="region" aria-label="Prototype controls"><span class="ab-l"><span class="msym" aria-hidden="true">science</span>Prototype</span><div id="abbar" class="abbar"></div></div>
+<!-- Public (logged-out) site header, as on stockopedia.com today (2 Dec 2026). Replaces the members' rail and top bar when Visitor = Public. -->
+<header class="pubhdr" aria-label="Stockopedia">
+  <div class="pubhdr-in">
+    <a class="logo" href="#" aria-label="Go to Stockopedia home page"><span class="msym" aria-hidden="true">show_chart</span><span>Stock<b>opedia</b></span></a>
+    <nav class="pubnav" aria-label="Site"><a href="#">Home</a><a href="#">StockRanks™</a><a href="#">Platform</a><button type="button">Insights<span class="msym" aria-hidden="true">expand_more</span></button><a href="#">Reviews</a><a href="#">Pricing</a></nav>
+    <label class="pubsearch"><span class="msym" aria-hidden="true">search</span><input type="search" placeholder="Search stocks" aria-label="Search stocks"></label>
+    <a class="btn pubgo" href="#">Get started</a><a class="btn pubin" href="#">Log in</a>
+  </div>
+</header>
 <header class="top">
   <div class="logo"><span class="msym" aria-hidden="true">show_chart</span><span>Stock<b>opedia</b></span></div>
   <div class="search"><span class="msym" aria-hidden="true">search</span>Search over 60,000 stocks</div>
@@ -887,6 +932,8 @@ body.sheet-open{overflow:hidden}
   <span class="msym" aria-hidden="true" style="color:var(--text-secondary)">notifications</span>
 </header>
 
+<!-- Public breadcrumb: full-width band under the public header, as on the live site -->
+<nav class="pubcrumb" aria-label="Breadcrumb"><div class="pubcrumb-in" id="pubcrumb"></div></nav>
 <div class="app">
   <div class="shell">
     <div class="crumb" id="crumb"></div>
@@ -957,13 +1004,14 @@ function renderBanner(c){
 }
 function renderHeader(c){
   renderBanner(c);
+  $('#pubcrumb').innerHTML = [...(state.pub?[]:['Browse']),'Sectors',...c.crumb].map((x,i)=>`<a href="#"${i?'':' class="first"'}>${esc(x)}</a>`).join('') + `<span aria-current="page">${esc(c.short)}</span>`;
   $('#crumb').innerHTML = ['Browse','Sectors',...c.crumb,c.short].map((x,i,a)=> i<a.length-1 ? `<a href="#">${esc(x)}</a><span class="msym" aria-hidden="true">chevron_right</span>` : `<span>${esc(x)}</span>`).join('');
   const rs = POS.includes(c.rstyle)?'pos':NEG.includes(c.rstyle)?'neg':'neu';
   $('#hd').innerHTML = `
     <div class="hd-id">
       <div class="logo-tile" aria-hidden="true">${esc(c.tic.slice(0,3))}</div>
       <div>
-        <h1 class="co"><span class="tic">${esc(c.tic)} –</span> ${esc(c.short)}${state.pub ? `<span class="h1-sfx"> ${state.view === 'brief' ? 'company brief' : 'share price'}</span>` : ''}</h1>
+        <h1 class="co"><span class="tic">${esc(c.tic)} ${state.pub?'—':'–'}</span> ${esc(c.short)}${state.pub ? `<span class="h1-sfx"> ${state.view === 'brief' ? 'Company Brief' : 'Share Price'}</span>` : ''}</h1>
         <div class="price tnum">${esc(c.price)} <span class="chg ${c.up?'up':'dn'}">${esc(c.chg)}<span class="pct">${esc(c.pct)}</span></span></div>
         <div class="meta-sm"><span>Last trade – ${esc(c.trade)}</span>${c.ems?`<span>EMS: ${esc(c.ems)}</span>`:''}<a href="#">Full quote</a></div>
         <div class="styles">${esc(c.sector)}<span class="dot" aria-hidden="true">·</span>${esc(c.style)}<span class="dot" aria-hidden="true">·</span>${esc(c.size)}<span class="dot" aria-hidden="true">·</span><span class="rs ${rs}">${esc(c.rstyle)}</span></div>
@@ -1022,7 +1070,11 @@ const TAB_MENUS = {
 };
 function renderTabs(c){
   const has = !!c.brief;
-  const t = [
+  // Public site tabs as live today (2 Dec 2026), with Company Brief added second; members' tabs as agreed 1 Dec.
+  const t = state.pub ? [
+    ['report','StockReport™'], ...(has?[['brief','Company Brief']]:[]),
+    ['x','Accounts',1],['x','News'],['x','Discussion'],['x',`${esc(c.tic)} Dividends`]
+  ] : [
     ['report','StockReport™'], ...(has?[['brief','Company Brief']]:[]),
     ['x','News'],['x','Charts'],['x','Accounts',1],['x','Ownership',1],['x','Tools',1],['x','Discussions']
   ];
@@ -1033,7 +1085,7 @@ function renderTabs(c){
     return `<a class="tab${on?' on':''}" href="${href}" data-tab="${k}"${on?' aria-current="page"':''}>${l}${k==='brief'?'<span class="new">New</span>':''}</a>`;
   }).join('');
   const grp = l => `<optgroup label="${l}">${TAB_MENUS[l].map(i=>`<option value="x">${esc(i)}</option>`).join('')}</optgroup>`;
-  $('#tabSel').innerHTML = `<option value="report"${state.view==='report'?' selected':''}>StockReport™</option>${has?`<option value="brief"${state.view==='brief'?' selected':''}>Company Brief</option>`:''}<option value="x">News</option><option value="x">Charts</option>${grp('Accounts')}${grp('Ownership')}${grp('Tools')}<option value="x">Discussions</option>`;
+  $('#tabSel').innerHTML = `<option value="report"${state.view==='report'?' selected':''}>StockReport™</option>${has?`<option value="brief"${state.view==='brief'?' selected':''}>Company Brief</option>`:''}${state.pub ? `${grp('Accounts')}<option value="x">News</option><option value="x">Discussion</option><option value="x">${esc(c.tic)} Dividends</option>` : `<option value="x">News</option><option value="x">Charts</option>${grp('Accounts')}${grp('Ownership')}${grp('Tools')}<option value="x">Discussions</option>`}`;
 }
 // One menu at a time, attached to <body> so the tab row's overflow can't clip it.
 function closeTabMenu(focusBack){ const m = document.getElementById('tmenu'); if(!m) return; const b = document.querySelector(`[data-tmenu="${m.dataset.for}"]`); m.remove(); if(b){ b.setAttribute('aria-expanded','false'); b.classList.remove('open'); if(focusBack) b.focus(); } }
@@ -1353,8 +1405,7 @@ function abBar(){
   const vs = [['d','A · Note banner ★ Preferred'],['b','B · Full-width block'],['a','C · Beside chart'],['c','D · Brief only']];
   const sel = (lab, attr, opts, cur) => `<label class="ab-sel"><span class="ab-k">${lab}</span><select ${attr} aria-label="${lab}">${opts.map(([k,l])=>`<option value="${k}"${cur===k?' selected':''}>${l}</option>`).join('')}</select><span class="msym" aria-hidden="true">expand_more</span></label>`;
   bar.innerHTML = sel('Visitor','data-pubsel',[['0','Logged in'],['1','Public (logged out)']], state.pub?'1':'0')
-    + (rep ? sel('Layout','data-absel',vs,state.ab) : '')
-    + (rep && state.ab!=='a' ? sel('Brief','data-fbsel',[['0','With brief'],['1','Fallback']], state.fb?'1':'0') : '');
+    + (rep ? sel('Brief','data-fbsel',[['0','With brief'],['1','Fallback']], state.fb?'1':'0') : '');
 }
 function renderRow2B(){
   const q = QVM.quality;
@@ -1691,6 +1742,7 @@ function render(){
   const c = co();
   if(state.view==='brief' && !c.brief) state.view = 'report';
   if(state.view==='report') document.title = `${c.name} StockReport | Stockopedia`;
+  document.body.classList.toggle('pub', !!state.pub);
   renderHeader(c); renderTabs(c);
   state.view==='brief' ? renderBrief(c) : renderReport(c);
   abBar();
